@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a78b8" />
+  <title>桃園物語</title>
+  <script type="module" crossorigin src="./assets/index-dqa-ZNMW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Mrc7blo8.css">
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <canvas id="cvTop"></canvas>
+  <div id="labels"></div>
+
+  <div id="title"><span id="eraName"></span></div>
+  <div id="money" class="money"><span id="moneyMain"></span><button id="yenHelp"></button></div>
+  <button id="collectAll" disabled></button>
+
+  <div id="card" hidden>
+    <h2 id="cardName"></h2>
+    <div id="cardBody"></div>
+  </div>
+
+  <div id="coord"></div>
+
+  <div id="trivia" hidden>
+    <button id="triviaBack" aria-label="回到地圖">‹</button>
+    <h1>成就 <small id="trophyCount"></small></h1>
+    <div id="shelf"></div>
+    <div id="trophy" hidden>
+      <canvas id="trophyImg"></canvas>
+      <h2 id="trophyName"></h2>
+      <p id="trophyDesc"></p>
+    </div>
+  </div>
+
+  <div id="scene" hidden>
+    <canvas id="street"></canvas>
+    <div class="scene-bar">
+      <button id="back" aria-label="回到地圖">‹</button>
+      <div class="scene-title"><b id="sceneName"></b><span id="sceneSub"></span></div>
+      <span id="sceneMoney" class="money"></span>
+      <span id="sceneClock"></span>
+    </div>
+    <label id="todBar">☀<input id="tod" type="range" min="0.42" max="0.95" step="0.005" value="0.45" aria-label="時間">☾</label>
+  </div>
+
+  <!-- 開始畫面：一打開遊戲先看到，點一下進地圖 -->
+  <button id="start">
+    <span class="start-art"></span>
+    <span class="start-name">桃園物語</span>
+    <span class="start-sub">認養一座衛星都市</span>
+    <span class="start-go">點一下開始</span>
+  </button>
+
+  <div id="timeMachine" hidden>
+    <button id="tmBack" aria-label="回到地圖">‹</button>
+    <h1>進度</h1>
+    <div id="eraList"></div>
+  </div>
+
+  <div id="ledger" hidden>
+    <button id="ledgerBack" aria-label="回到地圖">‹</button>
+    <h1 id="ledgerTitle"></h1>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <div id="soon" hidden>
+    <div class="scene-box">
+      <h2 id="soonName"></h2>
+      <p>城市畫面還在製作中。</p>
+      <button id="soonBack">回到地圖</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel</title>
+<meta name="description" content="Daniel 的作品：桃園物語，一款從清朝玩到今天的城市經營遊戲。">
+<meta property="og:title" content="Daniel｜桃園物語">
+<meta property="og:description" content="一款從清朝玩到今天的城市經營遊戲。">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Cubic 11"; src: url(Cubic_11.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light; --sea: #2f74b5; --deep: #173a63; --lamp: #ffd35a; --land: #a9d86e; --ink: #14263c; --gut: max(5vw, 18px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sea); color: #fff; font: 17px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, nav, .btn, #years button, #era b { font-family: "Cubic 11", "Microsoft JhengHei", sans-serif; font-weight: 400; -webkit-font-smoothing: none; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: clamp(33px, 4.6vw, 55px); line-height: 1.2; }
+h2 { font-size: clamp(33px, 4vw, 44px); line-height: 1.2; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(100vh, 860px); }
+.say { display: flex; flex-direction: column; padding: 20px 4vw 36px var(--gut); }
+nav { display: flex; gap: 8px 26px; align-items: center; font-size: 18px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { color: var(--lamp); }
+nav a:first-child { margin-right: auto; font-size: 22px; }
+.mid { margin-block: auto; padding-block: 36px; }
+.mid p { margin-top: 16px; font-size: 19px; max-width: 26em; }
+.btn { display: inline-flex; align-items: center; min-height: 54px; margin-top: 28px; padding: 0 28px; font-size: 22px; text-decoration: none;
+  color: #3b2500; background: var(--lamp); border: 3px solid #3b2500; box-shadow: inset 0 -5px #e0a526; }
+.btn:hover { background: #ffe08a; }
+.btn:active { box-shadow: none; }
+
+.map { position: relative; overflow: hidden; background: #b4b8b2; min-height: 420px; }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; opacity: 0; transition: opacity .7s; }
+.map img.on { opacity: 1; }
+
+.time { background: var(--deep); padding: 22px var(--gut) 34px; }
+#years { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#years button { position: relative; min-height: 64px; padding: 26px 0 0; border: 0; background: none; color: #b9d3ee; font-size: 20px; cursor: pointer; }
+#years button::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #3f6c9f; }
+#years button::after { content: ""; position: absolute; left: calc(50% - 8px); top: 6px; width: 16px; height: 16px; background: var(--deep); border: 4px solid #7fa8d1; }
+#years button:first-child::before { left: 50%; }
+#years button:last-child::before { right: 50%; }
+#years button:hover { color: #fff; }
+#years [aria-pressed=true] { color: var(--lamp); }
+#years [aria-pressed=true]::after { background: var(--lamp); border-color: #fff; }
+#era { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 6px 32px; align-items: baseline; margin-top: 22px; min-height: 5.2em; }
+#era b { font-size: 26px; line-height: 1.3; }
+#era p { max-width: 50em; }
+
+.look { background: var(--land); color: var(--ink); padding: clamp(48px, 7vw, 88px) var(--gut); }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 1160px; margin: 34px auto 0; padding: 0; list-style: none; }
+.look h2 { max-width: 1160px; margin-inline: auto; }
+.phones img { width: 100%; height: auto; border: 7px solid var(--ink); border-radius: 26px; background: var(--ink); }
+.phones h3 { margin-top: 12px; font-size: 22px; text-align: center; }
+
+footer { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; padding: clamp(44px, 6vw, 76px) var(--gut); }
+footer .btn { margin: 0; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .say { padding-right: var(--gut); padding-bottom: 8px; }
+  .mid { padding-block: 22px 26px; }
+  .map { min-height: 0; aspect-ratio: 1 / 1; }
+  #years { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; }
+  #years button:nth-child(4)::before { right: 50%; }
+  #years button:nth-child(5)::before { left: 50%; }
+  #era { grid-template-columns: minmax(0, 1fr); min-height: 9.5em; align-content: start; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="say">
+    <nav><a href="#">Daniel</a><a href="#look">作品</a><a href="#contact">聯絡</a></nav>
+    <div class="mid">
+      <h1>我是 Daniel，<br>我做了桃園物語</h1>
+      <p>一款城市經營遊戲。從 1894 年的桃澗堡開始收稅、蓋建設，一路蓋到今天的桃園市。</p>
+      <a class="btn" href="play/index.html">開始玩</a>
+    </div>
+  </div>
+  <div class="map" id="map"></div>
+</header>
+
+<section class="time" aria-label="八個時期">
+  <div id="years"></div>
+  <div id="era" aria-live="polite"><b></b><p></p></div>
+</section>
+
+<main class="look" id="look">
+  <h2>桃園物語</h2>
+  <ul class="phones">
+    <li><img src="img/phone-start.webp" width="780" height="1560" alt="開始畫面，海上的桃園" loading="lazy"><h3>認養桃園</h3></li>
+    <li><img src="img/phone-play.webp" width="780" height="1560" alt="1894 年的桃澗堡地圖" loading="lazy"><h3>收稅</h3></li>
+    <li><img src="img/phone-works.webp" width="780" height="1560" alt="1976 年的發包畫面" loading="lazy"><h3>發包</h3></li>
+    <li><img src="img/phone-eras.webp" width="780" height="1560" alt="各個時期的進度卡片" loading="lazy"><h3>換時代</h3></li>
+  </ul>
+</main>
+
+<footer id="contact">
+  <h2>想合作或聊聊遊戲？</h2>
+  <a class="btn" href="https://github.com/daniel051529">到 GitHub 找我</a>
+</footer>
+
+<script>
+{
+  // 每個時期：地圖檔名、年份、名稱、遊戲裡蓋的建設（出自 src/game/ladders.js）
+  const ERAS = [
+    ['qing', 1894, '桃澗堡', '臺灣鐵路、火車碼頭、大嵙崁腦務局、陂圳、廟'],
+    ['japanese', 1932, '新竹州', '車站、公學校、神社、吊橋、運煤輕便鐵道、平鎮茶業試驗支所'],
+    ['county66', 1966, '桃園縣　戰後', '石門水庫、北橫公路、林口線鐵路、國校、衛生所、竹圍漁港'],
+    ['county70', 1976, '桃園縣　十大建設', '國道一號、桃園煉油廠、中壢工業區、國宅、國中、鄉鎮圖書館'],
+    ['county97', 1997, '桃園縣　機場時代', '中正機場一期、二期、北二高、國道二號、觀音工業區、縣府大樓'],
+    ['county07', 2007, '桃園縣　高鐵時代', '高鐵、第二航廈、台 61 線、台 66 線、龍潭科學園區、桃林鐵路'],
+    ['county', 2014, '桃園縣　機捷時代', '機場捷運、五楊高架、國際棒球場、展演中心、觀光工廠、自行車道'],
+    ['city', 2025, '桃園市', '桃園捷運綠線、第三航廈、埤塘公園、電動公車、觀塘工業港、航空城徵收'],
+  ];
+  const $ = (s) => document.querySelector(s);
+  const imgs = ERAS.map(([k, y, n]) => {
+    const im = new Image();
+    im.src = `img/map-${k}.webp`;
+    im.alt = `${y} 年的${n}地圖`;
+    $('#map').append(im);
+    return im;
+  });
+  const btns = ERAS.map(([, y], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = y;
+    b.onclick = () => show(i);
+    $('#years').append(b);
+    return b;
+  });
+  function show(i) {
+    imgs.forEach((im, j) => { im.classList.toggle('on', i === j); im.setAttribute('aria-hidden', i !== j); });
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    $('#era b').textContent = ERAS[i][2];
+    $('#era p').textContent = ERAS[i][3];
+  }
+  show(ERAS.length - 1);
+}
+</script>
+</body>
+</html>
