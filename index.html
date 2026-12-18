@@ -7,6 +7,8 @@
 <meta name="description" content="Danも 的 App：桃園物語、臺灣堡圖。">
 <meta property="og:title" content="Danも">
 <meta property="og:description" content="桃園物語、臺灣堡圖。">
+<link rel="alternate" hreflang="en" href="https://daniel051529.github.io/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://daniel051529.github.io/">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -104,7 +106,17 @@ footer .btn { margin: 0; }
   .bt .phone { border-width: 4px; border-radius: 16px; }
   .bt h3 { font-size: 17px; }
 }
+/* 語言切換 */
+nav .lang { padding: 0 12px; border: 2px solid currentColor; min-height: 36px; }
+nav .lang:hover { color: var(--lamp); }
 @media (max-width: 440px) { nav { gap: 0 14px; font-size: 16px; } nav > a:first-child { font-size: 19px; } }
+/* 手機：名字和語言一列，系列和聯絡一列 */
+@media (max-width: 560px) {
+  nav > a:first-child { order: 1; }
+  nav .lang { order: 2; }
+  nav::after { content: ""; order: 3; flex-basis: 100%; }
+  nav > details, nav > a[href="#contact"] { order: 4; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map img { transition: none; } }
 </style>
 </head>
@@ -115,6 +127,7 @@ footer .btn { margin: 0; }
     <details><summary>臺灣系列</summary><div><a href="#taoyuan">桃園物語</a><a href="#baotu">臺灣堡圖</a></div></details>
     <details><summary>北美系列</summary><div><span>準備中</span></div></details>
     <a href="#contact">聯絡</a>
+    <a class="lang" href="en/" lang="en">EN</a>
   </nav>
   <div class="intro">
     <div>
@@ -183,6 +196,8 @@ footer .btn { margin: 0; }
     ['city', 2025, '桃園市', '桃園捷運綠線、第三航廈、埤塘公園、電動公車、觀塘工業港、航空城徵收'],
   ];
   const $ = (s) => document.querySelector(s);
+  // 換語言時停在同一段
+  $('nav .lang').addEventListener('click', (e) => { e.currentTarget.href = e.currentTarget.getAttribute('href').split('#')[0] + location.hash; });
   // 系列選單：一次只開一個，點選單外面或點了連結就收起來
   const menus = [...document.querySelectorAll('nav details')];
   for (const d of menus) d.addEventListener('toggle', () => { if (d.open) for (const o of menus) if (o !== d) o.open = false; });
@@ -209,6 +224,8 @@ footer .btn { margin: 0; }
     $('#era p').textContent = ERAS[i][3];
   }
   show(ERAS.length - 1);
+  // 從另一個語言切過來時停在同一段
+  if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
 }
 </script>
 </body>

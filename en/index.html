@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danも</title>
+<meta name="description" content="Apps by Danも: Taoyuan Story and Taiwan Baotu.">
+<meta property="og:title" content="Danも">
+<meta property="og:description" content="Taoyuan Story and Taiwan Baotu.">
+<link rel="alternate" hreflang="zh-Hant" href="https://daniel051529.github.io/">
+<link rel="alternate" hreflang="en" href="https://daniel051529.github.io/en/">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Cubic 11"; src: url(../Cubic_11.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light; --sea: #2f74b5; --deep: #173a63; --lamp: #ffd35a; --land: #a9d86e; --ink: #14263c;
+  --paper: #efe2c0; --paper2: #d9c79c; --frame: #3d2a18; --red: #a12a1a; --gut: max(5vw, 18px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sea); color: #fff; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-x: clip; }
+h1, h2, h3, nav, .btn, #years button, #era b { font-family: "Cubic 11", "Microsoft JhengHei", sans-serif; font-weight: 400; -webkit-font-smoothing: none; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: clamp(33px, 4.6vw, 55px); line-height: 1.2; }
+h2 { font-size: clamp(33px, 4vw, 44px); line-height: 1.2; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; min-height: 54px; margin-top: 26px; padding: 0 28px; font-size: 22px; text-decoration: none;
+  color: #3b2500; background: var(--lamp); border: 3px solid #3b2500; box-shadow: inset 0 -5px #e0a526; }
+.btn:hover { background: #ffe08a; }
+.btn:active { box-shadow: none; }
+.phone { border: 7px solid var(--ink); border-radius: 26px; background: var(--ink); }
+
+/* 開頭：自我介紹＋兩支手機 */
+.hero { padding: 20px var(--gut) 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 26px; align-items: center; font-size: 18px; max-width: 1240px; margin: 0 auto; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { color: var(--lamp); }
+nav > a:first-child { margin-right: auto; font-size: 22px; }
+/* 系列：點了往下展開 */
+nav details { position: relative; }
+nav summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+nav summary:hover, nav details[open] summary { color: var(--lamp); }
+nav details div { position: absolute; z-index: 9; top: 100%; left: 50%; transform: translateX(-50%); display: grid; min-width: 9em; padding: 6px;
+  background: var(--deep); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+nav details div a, nav details div span { justify-content: center; padding: 0 14px; white-space: nowrap; }
+nav details div a:hover { background: var(--sea); color: #fff; }
+nav details div span { display: flex; align-items: center; min-height: 44px; color: #9db6d2; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; max-width: 1240px; margin: 0 auto; }
+.intro > div { align-self: center; padding-block: 40px; }
+.intro p { margin-top: 16px; font-size: 19px; max-width: 26em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 30px); align-items: end; max-width: 520px; margin-left: auto; width: 100%; }
+.pair a { display: block; text-decoration: none; }
+.pair .phone { border-bottom: 0; border-radius: 26px 26px 0 0; aspect-ratio: 390 / 600; object-fit: cover; object-position: top; width: 100%; }
+.pair a:hover .phone { border-color: var(--lamp); }
+.pair span { display: block; padding: 8px 0 12px; font: 20px "Cubic 11", sans-serif; text-align: center; }
+
+/* 桃園物語 */
+.ty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--deep); }
+.ty .say { padding: clamp(40px, 6vw, 80px) 4vw clamp(32px, 4vw, 56px) var(--gut); }
+.ty .say p { margin-top: 14px; max-width: 28em; }
+.map { position: relative; overflow: hidden; background: #b4b8b2; min-height: 520px; }
+.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; opacity: 0; transition: opacity .7s; }
+.map img.on { opacity: 1; }
+#years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; margin-top: 30px; }
+#years button { position: relative; min-height: 64px; padding: 26px 0 0; border: 0; background: none; color: #b9d3ee; font-size: 20px; cursor: pointer; }
+#years button::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #3f6c9f; }
+#years button::after { content: ""; position: absolute; left: calc(50% - 8px); top: 6px; width: 16px; height: 16px; background: var(--deep); border: 4px solid #7fa8d1; }
+#years button:nth-child(4n+1)::before { left: 50%; }
+#years button:nth-child(4n)::before { right: 50%; }
+#years button:hover { color: #fff; }
+#years [aria-pressed=true] { color: var(--lamp); }
+#years [aria-pressed=true]::after { background: var(--lamp); border-color: #fff; }
+#era { margin-top: 18px; min-height: 6.4em; }
+#era b { display: block; font-size: 26px; line-height: 1.3; }
+
+.look { background: var(--land); color: var(--ink); padding: clamp(40px, 6vw, 72px) var(--gut); }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 1160px; margin: 0 auto; padding: 0; list-style: none; }
+.phones h3 { margin-top: 12px; font-size: 22px; text-align: center; }
+
+/* 臺灣堡圖：和 App 一樣的米色紙、深褐框、朱紅字 */
+.bt { background: var(--paper); color: var(--frame); padding: clamp(48px, 7vw, 88px) var(--gut); border-block: 10px double var(--frame); }
+.bt > div { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 56px); align-items: center; max-width: 1240px; margin: 0 auto; }
+.bt h2 { color: var(--red); }
+.bt p { margin-top: 14px; max-width: 26em; }
+.bt .btn { color: #fff7e0; background: var(--red); border-color: var(--frame); box-shadow: inset 0 -5px #6e1a0f; }
+.bt .btn:hover { background: #b9361f; }
+.bt small { display: block; margin-top: 26px; font-size: 14px; color: #6b5233; }
+.bt .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.bt .phone { border-color: var(--frame); background: var(--frame); }
+.bt h3 { color: var(--frame); }
+
+footer { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; padding: clamp(44px, 6vw, 76px) var(--gut); }
+footer .btn { margin: 0; }
+
+@media (max-width: 860px) {
+  .intro, .ty, .bt > div { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 0; }
+  .intro > div { padding-block: 26px 30px; }
+  .pair { margin: 0 auto; }
+  .map { min-height: 0; aspect-ratio: 1 / 1; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bt .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .bt .phone { border-width: 4px; border-radius: 16px; }
+  .bt h3 { font-size: 17px; }
+}
+/* 語言切換 */
+nav .lang { padding: 0 12px; border: 2px solid currentColor; min-height: 36px; }
+nav .lang:hover { color: var(--lamp); }
+@media (max-width: 440px) { nav { gap: 0 14px; font-size: 16px; } nav > a:first-child { font-size: 19px; } }
+/* 手機：名字和語言一列，系列和聯絡一列 */
+@media (max-width: 560px) {
+  nav > a:first-child { order: 1; }
+  nav .lang { order: 2; }
+  nav::after { content: ""; order: 3; flex-basis: 100%; }
+  nav > details, nav > a[href="#contact"] { order: 4; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <a href="#">Danも</a>
+    <details><summary>Taiwan</summary><div><a href="#taoyuan">Taoyuan Story</a><a href="#baotu">Taiwan Baotu</a></div></details>
+    <details><summary>North America</summary><div><span>Coming soon</span></div></details>
+    <a href="#contact">Contact</a>
+    <a class="lang" href="../" lang="zh-Hant">中文</a>
+  </nav>
+  <div class="intro">
+    <div>
+      <h1>I'm Danも.<br>I turn old maps<br>into apps.</h1>
+      <p>Both run right in your browser. The apps are in Traditional Chinese.</p>
+    </div>
+    <div class="pair">
+      <a href="#taoyuan"><img class="phone" src="../img/phone-start.webp" width="780" height="1560" alt="Taoyuan Story start screen"><span>Taoyuan Story</span></a>
+      <a href="#baotu"><img class="phone" src="../img/baotu-start.webp" width="780" height="1560" alt="Taiwan Baotu start screen"><span>Taiwan Baotu</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="ty" id="taoyuan">
+  <div class="say">
+    <h2>Taoyuan Story</h2>
+    <p>A city-building game. Collect taxes and build public works, from Taojian Bao in 1894 all the way to today's Taoyuan City.</p>
+    <a class="btn" href="../play/index.html">Play</a>
+    <div id="years" aria-label="Eight eras"></div>
+    <div id="era" aria-live="polite"><b></b><p></p></div>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<div class="look">
+  <ul class="phones">
+    <li><img class="phone" src="../img/phone-play.webp" width="780" height="1560" alt="Map of Taojian Bao in 1894" loading="lazy"><h3>Collect taxes</h3></li>
+    <li><img class="phone" src="../img/phone-works.webp" width="780" height="1560" alt="Public works screen in 1976" loading="lazy"><h3>Build</h3></li>
+    <li><img class="phone" src="../img/phone-eras.webp" width="780" height="1560" alt="Era cards" loading="lazy"><h3>Change eras</h3></li>
+    <li><img class="phone" src="../img/phone-city.webp" width="780" height="1560" alt="Map of Taoyuan City in 2025" loading="lazy"><h3>Up to today</h3></li>
+  </ul>
+</div>
+
+<section class="bt" id="baotu">
+  <div>
+    <div>
+      <h2>Taiwan Baotu</h2>
+      <p>All 202 districts of the 1904 <i>Taiwan Baotu</i> survey map, with its towns, railways, main roads and rivers, redrawn as a pixel map. Tap the top-left corner to see the original.</p>
+      <a class="btn" href="../baotu/index.html">Open the map</a>
+      <small>Original map: <a href="https://gis.sinica.edu.tw/tileserver/">Center for GIS, RCHSS, Academia Sinica, <i>Taiwan Historical Maps</i></a>, CC BY-NC.</small>
+    </div>
+    <ul class="phones">
+      <li><img class="phone" src="../img/baotu-map.webp" width="780" height="1560" alt="Pixel map of all of Taiwan" loading="lazy"><h3>All Taiwan</h3></li>
+      <li><img class="phone" src="../img/baotu-zoom.webp" width="780" height="1560" alt="Pixel map around Hsinchu" loading="lazy"><h3>Pixel</h3></li>
+      <li><img class="phone" src="../img/baotu-scan.webp" width="780" height="1560" alt="The same area on the 1904 original" loading="lazy"><h3>Original</h3></li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Want to work together or chat?</h2>
+  <a class="btn" href="https://github.com/daniel051529">Find me on GitHub</a>
+</footer>
+
+<script>
+{
+  // 桃園物語的八個時期：地圖檔名、年份、名稱、遊戲裡蓋的建設（出自 src/game/ladders.js）
+  const ERAS = [
+    ['qing', 1894, 'Taojian Bao', 'Taiwan Railway, train wharves, Dakekan camphor office, ponds and canals, temples'],
+    ['japanese', 1932, 'Shinchiku Prefecture', 'Stations, public schools, Shinto shrines, suspension bridges, coal push-car railway, Pingzhen tea research station'],
+    ['county66', 1966, 'Taoyuan County · Postwar', 'Shimen Reservoir, Northern Cross-Island Highway, Linkou railway line, elementary schools, health centers, Zhuwei fishing harbor'],
+    ['county70', 1976, 'Taoyuan County · Ten Major Projects', 'Freeway 1, Taoyuan Refinery, Zhongli Industrial Park, public housing, junior high schools, township libraries'],
+    ['county97', 1997, 'Taoyuan County · Airport era', 'CKS Airport phases 1 and 2, Second Northern Freeway, Freeway 2, Guanyin Industrial Park, county hall'],
+    ['county07', 2007, 'Taoyuan County · High-speed rail era', 'High-speed rail, Terminal 2, Highway 61, Highway 66, Longtan Science Park, Taolin railway'],
+    ['county', 2014, 'Taoyuan County · Airport MRT era', 'Airport MRT, Wugu–Yangmei Viaduct, international baseball stadium, arts center, factory tours, bike paths'],
+    ['city', 2025, 'Taoyuan City', 'Green Line MRT, Terminal 3, pond parks, electric buses, Guantang industrial port, Aerotropolis land expropriation'],
+  ];
+  const $ = (s) => document.querySelector(s);
+  // 換語言時停在同一段
+  $('nav .lang').addEventListener('click', (e) => { e.currentTarget.href = e.currentTarget.getAttribute('href').split('#')[0] + location.hash; });
+  // 系列選單：一次只開一個，點選單外面或點了連結就收起來
+  const menus = [...document.querySelectorAll('nav details')];
+  for (const d of menus) d.addEventListener('toggle', () => { if (d.open) for (const o of menus) if (o !== d) o.open = false; });
+  document.addEventListener('click', (e) => { for (const d of menus) if (!d.contains(e.target) || e.target.closest('a')) d.open = false; });
+  const imgs = ERAS.map(([k, y, n]) => {
+    const im = new Image();
+    im.src = `../img/map-${k}.webp`;
+    im.alt = `Map of ${n} in ${y}`;
+    $('#map').append(im);
+    return im;
+  });
+  const btns = ERAS.map(([, y], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = y;
+    b.onclick = () => show(i);
+    $('#years').append(b);
+    return b;
+  });
+  function show(i) {
+    imgs.forEach((im, j) => { im.classList.toggle('on', i === j); im.setAttribute('aria-hidden', i !== j); });
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    $('#era b').textContent = ERAS[i][2];
+    $('#era p').textContent = ERAS[i][3];
+  }
+  show(ERAS.length - 1);
+  // 從另一個語言切過來時停在同一段
+  if (location.hash.length > 1) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));
+}
+</script>
+</body>
+</html>
