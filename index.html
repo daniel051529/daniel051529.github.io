@@ -34,7 +34,18 @@ img { display: block; max-width: 100%; height: auto; }
 nav { display: flex; flex-wrap: wrap; gap: 0 26px; align-items: center; font-size: 18px; max-width: 1240px; margin: 0 auto; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 nav a:hover { color: var(--lamp); }
-nav a:first-child { margin-right: auto; font-size: 22px; }
+nav > a:first-child { margin-right: auto; font-size: 22px; }
+/* 系列：點了往下展開 */
+nav details { position: relative; }
+nav summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+nav summary::-webkit-details-marker { display: none; }
+nav summary::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; margin-top: 5px; }
+nav summary:hover, nav details[open] summary { color: var(--lamp); }
+nav details div { position: absolute; z-index: 9; top: 100%; left: 50%; transform: translateX(-50%); display: grid; min-width: 9em; padding: 6px;
+  background: var(--deep); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+nav details div a, nav details div span { justify-content: center; padding: 0 14px; white-space: nowrap; }
+nav details div a:hover { background: var(--sea); color: #fff; }
+nav details div span { display: flex; align-items: center; min-height: 44px; color: #9db6d2; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; max-width: 1240px; margin: 0 auto; }
 .intro > div { align-self: center; padding-block: 40px; }
 .intro p { margin-top: 16px; font-size: 19px; max-width: 26em; }
@@ -93,21 +104,26 @@ footer .btn { margin: 0; }
   .bt .phone { border-width: 4px; border-radius: 16px; }
   .bt h3 { font-size: 17px; }
 }
-@media (max-width: 440px) { nav { gap: 0 14px; font-size: 16px; } nav a:first-child { font-size: 19px; } }
+@media (max-width: 440px) { nav { gap: 0 14px; font-size: 16px; } nav > a:first-child { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map img { transition: none; } }
 </style>
 </head>
 <body>
 <header class="hero">
-  <nav><a href="#">Danも</a><a href="#taoyuan">桃園物語</a><a href="#baotu">臺灣堡圖</a><a href="#contact">聯絡</a></nav>
+  <nav>
+    <a href="#">Danも</a>
+    <details><summary>臺灣系列</summary><div><a href="#taoyuan">桃園物語</a><a href="#baotu">臺灣堡圖</a></div></details>
+    <details><summary>北美系列</summary><div><span>準備中</span></div></details>
+    <a href="#contact">聯絡</a>
+  </nav>
   <div class="intro">
     <div>
       <h1>我是 Danも，<br>我把台灣的老地圖<br>做成 App</h1>
       <p>兩個都能直接在瀏覽器打開。</p>
     </div>
     <div class="pair">
-      <a href="#taoyuan"><img class="phone" src="img/phone-city.webp" width="780" height="1560" alt="桃園物語，2025 年的桃園市地圖"><span>桃園物語</span></a>
-      <a href="#baotu"><img class="phone" src="img/baotu-map.webp" width="780" height="1560" alt="臺灣堡圖，全台灣的像素地圖"><span>臺灣堡圖</span></a>
+      <a href="#taoyuan"><img class="phone" src="img/phone-start.webp" width="780" height="1560" alt="桃園物語的開始畫面"><span>桃園物語</span></a>
+      <a href="#baotu"><img class="phone" src="img/baotu-start.webp" width="780" height="1560" alt="臺灣堡圖的開始畫面"><span>臺灣堡圖</span></a>
     </div>
   </div>
 </header>
@@ -125,10 +141,10 @@ footer .btn { margin: 0; }
 
 <div class="look">
   <ul class="phones">
-    <li><img class="phone" src="img/phone-start.webp" width="780" height="1560" alt="開始畫面，海上的桃園" loading="lazy"><h3>認養桃園</h3></li>
     <li><img class="phone" src="img/phone-play.webp" width="780" height="1560" alt="1894 年的桃澗堡地圖" loading="lazy"><h3>收稅</h3></li>
     <li><img class="phone" src="img/phone-works.webp" width="780" height="1560" alt="1976 年的發包畫面" loading="lazy"><h3>發包</h3></li>
     <li><img class="phone" src="img/phone-eras.webp" width="780" height="1560" alt="各個時期的進度卡片" loading="lazy"><h3>換時代</h3></li>
+    <li><img class="phone" src="img/phone-city.webp" width="780" height="1560" alt="2025 年的桃園市地圖" loading="lazy"><h3>蓋到今天</h3></li>
   </ul>
 </div>
 
@@ -141,7 +157,7 @@ footer .btn { margin: 0; }
       <small>原圖：<a href="https://gis.sinica.edu.tw/tileserver/">中央研究院人社中心地理資訊科學研究專題中心《臺灣百年歷史地圖》</a>，CC BY-NC。</small>
     </div>
     <ul class="phones">
-      <li><img class="phone" src="img/baotu-start.webp" width="780" height="1560" alt="臺灣堡圖開始畫面" loading="lazy"><h3>開始</h3></li>
+      <li><img class="phone" src="img/baotu-map.webp" width="780" height="1560" alt="全台灣的像素地圖" loading="lazy"><h3>全台</h3></li>
       <li><img class="phone" src="img/baotu-zoom.webp" width="780" height="1560" alt="新竹一帶的像素地圖" loading="lazy"><h3>像素</h3></li>
       <li><img class="phone" src="img/baotu-scan.webp" width="780" height="1560" alt="同一地方的 1904 年原圖" loading="lazy"><h3>原圖</h3></li>
     </ul>
@@ -167,6 +183,10 @@ footer .btn { margin: 0; }
     ['city', 2025, '桃園市', '桃園捷運綠線、第三航廈、埤塘公園、電動公車、觀塘工業港、航空城徵收'],
   ];
   const $ = (s) => document.querySelector(s);
+  // 系列選單：一次只開一個，點選單外面或點了連結就收起來
+  const menus = [...document.querySelectorAll('nav details')];
+  for (const d of menus) d.addEventListener('toggle', () => { if (d.open) for (const o of menus) if (o !== d) o.open = false; });
+  document.addEventListener('click', (e) => { for (const d of menus) if (!d.contains(e.target) || e.target.closest('a')) d.open = false; });
   const imgs = ERAS.map(([k, y, n]) => {
     const im = new Image();
     im.src = `img/map-${k}.webp`;
