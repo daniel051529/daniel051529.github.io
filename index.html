@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel</title>
-<meta name="description" content="Daniel 的作品：桃園物語，一款從清朝玩到今天的城市經營遊戲。">
-<meta property="og:title" content="Daniel｜桃園物語">
-<meta property="og:description" content="一款從清朝玩到今天的城市經營遊戲。">
+<meta name="description" content="Daniel 的 App：桃園物語、臺灣堡圖。">
+<meta property="og:title" content="Daniel">
+<meta property="og:description" content="桃園物語、臺灣堡圖。">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: "Cubic 11"; src: url(Cubic_11.woff2) format("woff2"); font-display: swap; }
-:root { color-scheme: light; --sea: #2f74b5; --deep: #173a63; --lamp: #ffd35a; --land: #a9d86e; --ink: #14263c; --gut: max(5vw, 18px); }
+:root { color-scheme: light; --sea: #2f74b5; --deep: #173a63; --lamp: #ffd35a; --land: #a9d86e; --ink: #14263c;
+  --paper: #efe2c0; --paper2: #d9c79c; --frame: #3d2a18; --red: #a12a1a; --gut: max(5vw, 18px); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--sea); color: #fff; font: 17px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: clip; }
@@ -20,99 +21,141 @@ h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: clamp(33px, 4.6vw, 55px); line-height: 1.2; }
 h2 { font-size: clamp(33px, 4vw, 44px); line-height: 1.2; }
 a { color: inherit; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
-
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: min(100vh, 860px); }
-.say { display: flex; flex-direction: column; padding: 20px 4vw 36px var(--gut); }
-nav { display: flex; gap: 8px 26px; align-items: center; font-size: 18px; }
-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-nav a:hover { color: var(--lamp); }
-nav a:first-child { margin-right: auto; font-size: 22px; }
-.mid { margin-block: auto; padding-block: 36px; }
-.mid p { margin-top: 16px; font-size: 19px; max-width: 26em; }
-.btn { display: inline-flex; align-items: center; min-height: 54px; margin-top: 28px; padding: 0 28px; font-size: 22px; text-decoration: none;
+.btn { display: inline-flex; align-items: center; min-height: 54px; margin-top: 26px; padding: 0 28px; font-size: 22px; text-decoration: none;
   color: #3b2500; background: var(--lamp); border: 3px solid #3b2500; box-shadow: inset 0 -5px #e0a526; }
 .btn:hover { background: #ffe08a; }
 .btn:active { box-shadow: none; }
+.phone { border: 7px solid var(--ink); border-radius: 26px; background: var(--ink); }
 
-.map { position: relative; overflow: hidden; background: #b4b8b2; min-height: 420px; }
+/* 開頭：自我介紹＋兩支手機 */
+.hero { padding: 20px var(--gut) 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 26px; align-items: center; font-size: 18px; max-width: 1240px; margin: 0 auto; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { color: var(--lamp); }
+nav a:first-child { margin-right: auto; font-size: 22px; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; max-width: 1240px; margin: 0 auto; }
+.intro > div { align-self: center; padding-block: 40px; }
+.intro p { margin-top: 16px; font-size: 19px; max-width: 26em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 30px); align-items: end; max-width: 520px; margin-left: auto; width: 100%; }
+.pair a { display: block; text-decoration: none; }
+.pair .phone { border-bottom: 0; border-radius: 26px 26px 0 0; aspect-ratio: 390 / 600; object-fit: cover; object-position: top; width: 100%; }
+.pair a:hover .phone { border-color: var(--lamp); }
+.pair span { display: block; padding: 8px 0 12px; font: 20px "Cubic 11", sans-serif; text-align: center; }
+
+/* 桃園物語 */
+.ty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--deep); }
+.ty .say { padding: clamp(40px, 6vw, 80px) 4vw clamp(32px, 4vw, 56px) var(--gut); }
+.ty .say p { margin-top: 14px; max-width: 28em; }
+.map { position: relative; overflow: hidden; background: #b4b8b2; min-height: 520px; }
 .map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; opacity: 0; transition: opacity .7s; }
 .map img.on { opacity: 1; }
-
-.time { background: var(--deep); padding: 22px var(--gut) 34px; }
-#years { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; margin-top: 30px; }
 #years button { position: relative; min-height: 64px; padding: 26px 0 0; border: 0; background: none; color: #b9d3ee; font-size: 20px; cursor: pointer; }
 #years button::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #3f6c9f; }
 #years button::after { content: ""; position: absolute; left: calc(50% - 8px); top: 6px; width: 16px; height: 16px; background: var(--deep); border: 4px solid #7fa8d1; }
-#years button:first-child::before { left: 50%; }
-#years button:last-child::before { right: 50%; }
+#years button:nth-child(4n+1)::before { left: 50%; }
+#years button:nth-child(4n)::before { right: 50%; }
 #years button:hover { color: #fff; }
 #years [aria-pressed=true] { color: var(--lamp); }
 #years [aria-pressed=true]::after { background: var(--lamp); border-color: #fff; }
-#era { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 6px 32px; align-items: baseline; margin-top: 22px; min-height: 5.2em; }
-#era b { font-size: 26px; line-height: 1.3; }
-#era p { max-width: 50em; }
+#era { margin-top: 18px; min-height: 6.4em; }
+#era b { display: block; font-size: 26px; line-height: 1.3; }
 
-.look { background: var(--land); color: var(--ink); padding: clamp(48px, 7vw, 88px) var(--gut); }
-.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 1160px; margin: 34px auto 0; padding: 0; list-style: none; }
-.look h2 { max-width: 1160px; margin-inline: auto; }
-.phones img { width: 100%; height: auto; border: 7px solid var(--ink); border-radius: 26px; background: var(--ink); }
+.look { background: var(--land); color: var(--ink); padding: clamp(40px, 6vw, 72px) var(--gut); }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 1160px; margin: 0 auto; padding: 0; list-style: none; }
 .phones h3 { margin-top: 12px; font-size: 22px; text-align: center; }
+
+/* 臺灣堡圖：和 App 一樣的米色紙、深褐框、朱紅字 */
+.bt { background: var(--paper); color: var(--frame); padding: clamp(48px, 7vw, 88px) var(--gut); border-block: 10px double var(--frame); }
+.bt > div { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(28px, 4vw, 56px); align-items: center; max-width: 1240px; margin: 0 auto; }
+.bt h2 { color: var(--red); }
+.bt p { margin-top: 14px; max-width: 26em; }
+.bt .btn { color: #fff7e0; background: var(--red); border-color: var(--frame); box-shadow: inset 0 -5px #6e1a0f; }
+.bt .btn:hover { background: #b9361f; }
+.bt small { display: block; margin-top: 26px; font-size: 14px; color: #6b5233; }
+.bt .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.bt .phone { border-color: var(--frame); background: var(--frame); }
+.bt h3 { color: var(--frame); }
 
 footer { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; padding: clamp(44px, 6vw, 76px) var(--gut); }
 footer .btn { margin: 0; }
 
-@media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .say { padding-right: var(--gut); padding-bottom: 8px; }
-  .mid { padding-block: 22px 26px; }
+@media (max-width: 860px) {
+  .intro, .ty, .bt > div { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 0; }
+  .intro > div { padding-block: 26px 30px; }
+  .pair { margin: 0 auto; }
   .map { min-height: 0; aspect-ratio: 1 / 1; }
-  #years { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 6px; }
-  #years button:nth-child(4)::before { right: 50%; }
-  #years button:nth-child(5)::before { left: 50%; }
-  #era { grid-template-columns: minmax(0, 1fr); min-height: 9.5em; align-content: start; }
   .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bt .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .bt .phone { border-width: 4px; border-radius: 16px; }
+  .bt h3 { font-size: 17px; }
 }
+@media (max-width: 440px) { nav { gap: 0 14px; font-size: 16px; } nav a:first-child { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map img { transition: none; } }
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="say">
-    <nav><a href="#">Daniel</a><a href="#look">作品</a><a href="#contact">聯絡</a></nav>
-    <div class="mid">
-      <h1>我是 Daniel，<br>我做了桃園物語</h1>
-      <p>一款城市經營遊戲。從 1894 年的桃澗堡開始收稅、蓋建設，一路蓋到今天的桃園市。</p>
-      <a class="btn" href="play/index.html">開始玩</a>
+  <nav><a href="#">Daniel</a><a href="#taoyuan">桃園物語</a><a href="#baotu">臺灣堡圖</a><a href="#contact">聯絡</a></nav>
+  <div class="intro">
+    <div>
+      <h1>我是 Daniel，<br>我把台灣的老地圖<br>做成 App</h1>
+      <p>兩個都能直接在瀏覽器打開。</p>
+    </div>
+    <div class="pair">
+      <a href="#taoyuan"><img class="phone" src="img/phone-city.webp" width="780" height="1560" alt="桃園物語，2025 年的桃園市地圖"><span>桃園物語</span></a>
+      <a href="#baotu"><img class="phone" src="img/baotu-map.webp" width="780" height="1560" alt="臺灣堡圖，全台灣的像素地圖"><span>臺灣堡圖</span></a>
     </div>
   </div>
-  <div class="map" id="map"></div>
 </header>
 
-<section class="time" aria-label="八個時期">
-  <div id="years"></div>
-  <div id="era" aria-live="polite"><b></b><p></p></div>
+<section class="ty" id="taoyuan">
+  <div class="say">
+    <h2>桃園物語</h2>
+    <p>城市經營遊戲。從 1894 年的桃澗堡開始收稅、蓋建設，一路蓋到今天的桃園市。</p>
+    <a class="btn" href="play/index.html">開始玩</a>
+    <div id="years" aria-label="八個時期"></div>
+    <div id="era" aria-live="polite"><b></b><p></p></div>
+  </div>
+  <div class="map" id="map"></div>
 </section>
 
-<main class="look" id="look">
-  <h2>桃園物語</h2>
+<div class="look">
   <ul class="phones">
-    <li><img src="img/phone-start.webp" width="780" height="1560" alt="開始畫面，海上的桃園" loading="lazy"><h3>認養桃園</h3></li>
-    <li><img src="img/phone-play.webp" width="780" height="1560" alt="1894 年的桃澗堡地圖" loading="lazy"><h3>收稅</h3></li>
-    <li><img src="img/phone-works.webp" width="780" height="1560" alt="1976 年的發包畫面" loading="lazy"><h3>發包</h3></li>
-    <li><img src="img/phone-eras.webp" width="780" height="1560" alt="各個時期的進度卡片" loading="lazy"><h3>換時代</h3></li>
+    <li><img class="phone" src="img/phone-start.webp" width="780" height="1560" alt="開始畫面，海上的桃園" loading="lazy"><h3>認養桃園</h3></li>
+    <li><img class="phone" src="img/phone-play.webp" width="780" height="1560" alt="1894 年的桃澗堡地圖" loading="lazy"><h3>收稅</h3></li>
+    <li><img class="phone" src="img/phone-works.webp" width="780" height="1560" alt="1976 年的發包畫面" loading="lazy"><h3>發包</h3></li>
+    <li><img class="phone" src="img/phone-eras.webp" width="780" height="1560" alt="各個時期的進度卡片" loading="lazy"><h3>換時代</h3></li>
   </ul>
-</main>
+</div>
+
+<section class="bt" id="baotu">
+  <div>
+    <div>
+      <h2>臺灣堡圖</h2>
+      <p>1904 年《臺灣堡圖》的全台 202 個堡里、街市、鐵路、大路和河流，畫成像素地圖。點左上角換回原圖。</p>
+      <a class="btn" href="baotu/index.html">打開地圖</a>
+      <small>原圖：<a href="https://gis.sinica.edu.tw/tileserver/">中央研究院人社中心地理資訊科學研究專題中心《臺灣百年歷史地圖》</a>，CC BY-NC。</small>
+    </div>
+    <ul class="phones">
+      <li><img class="phone" src="img/baotu-start.webp" width="780" height="1560" alt="臺灣堡圖開始畫面" loading="lazy"><h3>開始</h3></li>
+      <li><img class="phone" src="img/baotu-zoom.webp" width="780" height="1560" alt="新竹一帶的像素地圖" loading="lazy"><h3>像素</h3></li>
+      <li><img class="phone" src="img/baotu-scan.webp" width="780" height="1560" alt="同一地方的 1904 年原圖" loading="lazy"><h3>原圖</h3></li>
+    </ul>
+  </div>
+</section>
 
 <footer id="contact">
-  <h2>想合作或聊聊遊戲？</h2>
+  <h2>想合作或聊聊？</h2>
   <a class="btn" href="https://github.com/daniel051529">到 GitHub 找我</a>
 </footer>
 
 <script>
 {
-  // 每個時期：地圖檔名、年份、名稱、遊戲裡蓋的建設（出自 src/game/ladders.js）
+  // 桃園物語的八個時期：地圖檔名、年份、名稱、遊戲裡蓋的建設（出自 src/game/ladders.js）
   const ERAS = [
     ['qing', 1894, '桃澗堡', '臺灣鐵路、火車碼頭、大嵙崁腦務局、陂圳、廟'],
     ['japanese', 1932, '新竹州', '車站、公學校、神社、吊橋、運煤輕便鐵道、平鎮茶業試驗支所'],
