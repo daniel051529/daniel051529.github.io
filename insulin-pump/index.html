@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胰島素幫浦控制模擬器</title>
+<meta name="claude:search" content="軟體工程課程用的胰島素幫浦控制系統模擬器。輸入血糖讀數後，系統依最近三筆讀數計算胰島素劑量，並顯示套用的規則、警報、每日累計劑量與藥劑存量。可以模擬感測器、幫浦、電量、針頭故障，用 PIN 修改安全設定，並檢查操作紀錄是否遭竄改。Insulin pump control simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：單欄儀表板，上方讀值、中間操作、下方紀錄；手機優先 */
+:root{--bg:#eef2f4;--panel:#ffffff;--ink:#14262e;--muted:#5b6f78;--line:#d3dde2;--accent:#0b6e8a;--accent-ink:#ffffff;
+--ok:#1d7a4c;--warn:#a86400;--err:#b3261e;--band:#d9efe4;
+--body:"Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d171c;--panel:#15242b;--ink:#e4eef2;--muted:#93a8b1;--line:#2a3d46;--accent:#4db8d6;--accent-ink:#06222b;--ok:#5fcf97;--warn:#f0b354;--err:#ff8a80;--band:#17382d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d171c;--panel:#15242b;--ink:#e4eef2;--muted:#93a8b1;--line:#2a3d46;--accent:#4db8d6;--accent-ink:#06222b;--ok:#5fcf97;--warn:#f0b354;--err:#ff8a80;--band:#17382d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.3rem;margin:0;text-wrap:balance}
+h2{font-size:.95rem;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:.82rem;margin:2px 0 0}
+.pill{font-weight:700;font-size:.9rem;padding:4px 14px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.s-RUNNING{color:var(--ok)}.s-WARNING{color:var(--warn)}.s-ERROR{color:var(--err)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-family:var(--mono);font-size:1.7rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile span{font-size:.8rem;color:var(--muted)}
+.tile small{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{font-size:.9rem}
+input[type=number],input[type=password]{font:600 1.1rem var(--mono);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:7.5rem}
+button{font:500 .95rem var(--body);padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 12px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:center}
+.result{border-left:5px solid var(--accent)}
+.result p{margin:0 0 4px}
+.alarm{color:var(--err);font-weight:700}
+.sub{color:var(--muted);font-size:.85rem;margin:8px 0 6px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;margin:10px 0}
+.grid2 label{display:flex;flex-direction:column;gap:2px}
+.grid2 input{width:100%}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.m{font-family:var(--mono)}
+summary{cursor:pointer;font-weight:700}
+#msg,#logmsg{font-weight:700;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div><h1>胰島素幫浦控制模擬器</h1><p class="note">軟體工程課程專題。教學用模擬，不是醫療器材。</p></div>
+  <span id="status" class="pill s-RUNNING">運作中</span>
+</div>
+
+<section class="tiles" aria-label="目前狀態">
+  <div class="tile"><span>目前血糖</span><b id="t-reading">–</b><small>安全 <span id="t-range">6–14</span></small></div>
+  <div class="tile"><span>本次劑量</span><b id="t-dose">–</b><small>單次上限 <span id="t-single">4</span></small></div>
+  <div class="tile"><span>今日累計</span><b id="t-daily">0</b><small>每日上限 <span id="t-max">25</span></small></div>
+  <div class="tile"><span>藥劑存量</span><b id="t-res">100</b><small>容量 <span id="t-cap">100</span></small></div>
+</section>
+
+<section class="panel">
+  <h2>血糖與注射紀錄（最近 24 筆）</h2>
+  <svg id="chart" viewBox="0 0 640 220" role="img" aria-label="血糖折線與注射劑量長條"></svg>
+  <p class="sub">綠色帶是安全範圍；折線是血糖讀數；下方長條是每次注射的劑量。</p>
+</section>
+
+<section class="panel">
+  <h2>輸入：血糖讀數</h2>
+  <form id="f" class="row">
+    <input id="reading" type="number" step="0.1" inputmode="decimal" placeholder="例 12" aria-label="血糖讀數">
+    <button class="primary" type="submit">送出讀數</button>
+  </form>
+  <p class="sub">一鍵示範情境（會依序送出多筆讀數）</p>
+  <div class="row">
+    <button type="button" data-seq="7,8,10,13,17,20,19,17">飯後血糖升高</button>
+    <button type="button" data-seq="8,7,5,4">低血糖</button>
+    <button type="button" data-seq="10,12,NaN">感測器送出無效值</button>
+    <button type="button" data-seq="5,5,35">血糖急遽飆高</button>
+  </div>
+  <p class="sub">模擬硬體故障（勾選後再送出讀數）</p>
+  <div class="checks">
+    <label><input type="checkbox" id="hw-sensor"> 感測器故障</label>
+    <label><input type="checkbox" id="hw-pump"> 幫浦故障</label>
+    <label><input type="checkbox" id="hw-battery"> 電量不足</label>
+    <label><input type="checkbox" id="hw-needle"> 針頭未接妥</label>
+  </div>
+</section>
+
+<section class="panel result" aria-live="polite">
+  <h2>輸出：系統處理結果</h2>
+  <p id="r-rule">尚未輸入讀數。系統需要連續三筆讀數才會開始計算劑量。</p>
+  <div id="r-alarms"></div>
+</section>
+
+<section class="panel">
+  <details>
+    <summary>安全設定（需要 PIN，示範用預設 1234）</summary>
+    <div class="grid2">
+      <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label>
+      <label>單次上限（最高 5）<input id="c-maxSingle" type="number"></label>
+      <label>每日上限（最高 50）<input id="c-maxDaily" type="number"></label>
+      <label>安全下限<input id="c-safeMin" type="number" step="0.1"></label>
+      <label>安全上限<input id="c-safeMax" type="number" step="0.1"></label>
+    </div>
+    <button type="button" id="apply">套用設定</button>
+    <p id="msg"></p>
+  </details>
+</section>
+
+<section class="panel">
+  <h2>操作紀錄（每筆都有連鎖檢查碼）</h2>
+  <div class="row">
+    <button type="button" id="verify">驗證紀錄完整性</button>
+    <button type="button" id="tamper">模擬竄改一筆紀錄</button>
+    <button type="button" id="newday">新的一天</button>
+    <button type="button" id="refill">補充藥劑</button>
+    <button type="button" id="reset">全部重設</button>
+  </div>
+  <p id="logmsg"></p>
+  <div class="tablewrap"><table><thead><tr><th>#</th><th>類型</th><th>讀數</th><th>劑量</th><th>狀態</th><th>檢查碼</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+</main>
+
+<script src="core.js"></script>
+<script>
+(function(){
+  var P = Pump.PumpController, $ = function(i){return document.getElementById(i);};
+  var ctrl, hist;
+  var STATUS = {RUNNING:'運作中', WARNING:'警告', ERROR:'異常：已停止注射'};
+
+  function start(d){
+    if (d && d.ctrl) { ctrl = P.restore(d.ctrl); hist = d.hist || []; } else { ctrl = new P(); hist = []; }
+    fillCfg(); render(null);
+  }
+  function fillCfg(){ ['maxSingle','maxDaily','safeMin','safeMax'].forEach(function(k){ $('c-'+k).value = ctrl.cfg[k]; }); }
+  function show(v){ return (typeof v === 'number' && isFinite(v)) ? String(v) : '無效'; }
+
+  function render(o){
+    $('status').textContent = STATUS[ctrl.status]; $('status').className = 'pill s-' + ctrl.status;
+    $('t-daily').textContent = ctrl.dailyDose; $('t-res').textContent = ctrl.reservoir;
+    $('t-range').textContent = ctrl.cfg.safeMin + '–' + ctrl.cfg.safeMax; $('t-single').textContent = ctrl.cfg.maxSingle;
+    $('t-max').textContent = ctrl.cfg.maxDaily; $('t-cap').textContent = ctrl.cfg.capacity;
+    if (o) {
+      $('t-reading').textContent = show(o.reading); $('t-dose').textContent = o.dose;
+      $('r-rule').textContent = '讀數 ' + show(o.reading) + ' → 注射 ' + o.dose + ' 單位。判斷依據：' + o.rule;
+      $('r-alarms').innerHTML = '';
+      o.alarms.forEach(function(a){ var p = document.createElement('p'); p.className = 'alarm'; p.textContent = '警報：' + a; $('r-alarms').appendChild(p); });
+    }
+    drawChart(); drawLog();
+  }
+
+  function drawChart(){
+    var W = 640, H = 220, L = 34, R = 8, T = 8, B = 46, pw = W - L - R, ph = H - T - B, c = ctrl.cfg;
+    var y = function(v){ return T + ph - (Math.max(0, Math.min(35, v)) / 35) * ph; };
+    var pts = hist.slice(-24), n = 24, x = function(i){ return L + (i + 0.5) * pw / n; };
+    var s = '<rect x="'+L+'" y="'+y(c.safeMax)+'" width="'+pw+'" height="'+(y(c.safeMin)-y(c.safeMax))+'" fill="var(--band)"/>';
+    [0,7,14,21,28,35].forEach(function(v){ s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+v+'</text>'; });
+    var path = '', pen = false;
+    pts.forEach(function(p, i){
+      if (p.ok) { path += (pen ? 'L' : 'M') + x(i) + ' ' + y(p.r) + ' '; pen = true; s += '<circle cx="'+x(i)+'" cy="'+y(p.r)+'" r="3" fill="var(--accent)"/>'; }
+      else { pen = false; s += '<text x="'+x(i)+'" y="'+(T+14)+'" text-anchor="middle" font-size="13" font-weight="700" fill="var(--err)">×</text>'; }
+      if (p.d > 0) { var bh = p.d * 6; s += '<rect x="'+(x(i)-7)+'" y="'+(H-14-bh)+'" width="14" height="'+bh+'" rx="2" fill="var(--warn)"/><text x="'+x(i)+'" y="'+(H-2)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+p.d+'</text>'; }
+    });
+    s += '<path d="'+path+'" fill="none" stroke="var(--accent)" stroke-width="2"/>';
+    s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-14)+'" y2="'+(H-14)+'" stroke="var(--line)"/>';
+    $('chart').innerHTML = s;
+  }
+
+  function drawLog(){
+    var rows = ctrl.log.slice(-10).reverse(), tb = $('log'); tb.innerHTML = '';
+    rows.forEach(function(e){
+      var tr = document.createElement('tr'), d = e.data || {};
+      [e.n, e.type, e.type === 'STEP' ? show(d.reading) : '', e.type === 'STEP' ? d.dose : '', d.status || d.why || '', e.sum].forEach(function(v, i){
+        var td = document.createElement('td'); td.textContent = v; if (i === 5 || i === 0) td.className = 'm'; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function send(v){
+    var hw = { sensorOk: !$('hw-sensor').checked, pumpOk: !$('hw-pump').checked, batteryOk: !$('hw-battery').checked, needleOk: !$('hw-needle').checked };
+    var o = ctrl.step(v, hw);
+    hist.push({ r: o.status === 'ERROR' && !(typeof v === 'number' && isFinite(v) && v >= 1 && v <= 35) ? null : v, ok: typeof v === 'number' && isFinite(v) && v >= 1 && v <= 35, d: o.dose });
+    if (hist.length > 48) hist.shift();
+    render(o);
+  }
+
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var t = $('reading').value.trim();
+    send(t === '' ? NaN : Number(t));   // 沒輸入或非數字一律當成無效讀數交給控制核心判斷
+    $('reading').value = '';
+  });
+  document.querySelectorAll('[data-seq]').forEach(function(b){
+    b.addEventListener('click', function(){ b.dataset.seq.split(',').forEach(function(t){ send(Number(t)); }); });
+  });
+  $('apply').addEventListener('click', function(){
+    var patch = {}; ['maxSingle','maxDaily','safeMin','safeMax'].forEach(function(k){ var t = $('c-'+k).value.trim(); patch[k] = t === '' ? NaN : Number(t); });
+    var r = ctrl.updateConfig($('pin').value, patch);
+    $('pin').value = '';
+    $('msg').textContent = r.ok ? '設定已更新。' : '設定未變更：' + r.error;
+    $('msg').style.color = r.ok ? 'var(--ok)' : 'var(--err)';
+    fillCfg(); render(null);
+  });
+  $('verify').addEventListener('click', function(){
+    var r = ctrl.verifyLog();
+    $('logmsg').textContent = r.ok ? '紀錄完整：' + ctrl.log.length + ' 筆的檢查碼全部相符。' : '偵測到竄改：第 ' + r.brokenAt + ' 筆之後的檢查碼不相符。';
+    $('logmsg').style.color = r.ok ? 'var(--ok)' : 'var(--err)';
+  });
+  $('tamper').addEventListener('click', function(){
+    var steps = ctrl.log.filter(function(e){ return e.type === 'STEP'; });
+    if (!steps.length) { $('logmsg').textContent = '還沒有讀數紀錄可以竄改，先送出幾筆讀數。'; $('logmsg').style.color = 'var(--warn)'; return; }
+    var e = steps[steps.length - 1]; e.data.dose = 99;
+    $('logmsg').textContent = '已把第 ' + e.n + ' 筆的劑量偷改成 99。現在按「驗證紀錄完整性」看看。'; $('logmsg').style.color = 'var(--warn)';
+    drawLog();
+  });
+  $('newday').addEventListener('click', function(){ ctrl.newDay(); render(null); });
+  $('refill').addEventListener('click', function(){ ctrl.refill(); render(null); });
+  $('reset').addEventListener('click', function(){ start({}); $('t-reading').textContent = '–'; $('t-dose').textContent = '–'; $('r-rule').textContent = '已重設。'; $('r-alarms').innerHTML = ''; $('logmsg').textContent = ''; $('msg').textContent = ''; });
+
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function(){ return { ctrl: ctrl.serialize(), hist: hist }; });
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
